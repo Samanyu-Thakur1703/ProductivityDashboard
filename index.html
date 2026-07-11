@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="app-container" id="appContainer">
+
+        <!-- Dynamic Background (JS sets gradient based on time) -->
+        <div id="dynamic-bg" class="dynamic-bg"></div>
+
+        <!-- Left Bottom Dock — Glassmorphism Widget -->
+        <aside class="dock" id="dock">
+            <div class="dock-card">
+                <p class="dock-greeting" id="dockGreeting"></p>
+                <h2 class="dock-time" id="dockTime"></h2>
+                <p class="dock-date" id="dockDate"></p>
+                <div class="dock-weather" id="dockWeather">
+                    <span class="dock-weather-icon" id="dockWeatherIcon"><i class="fas fa-cloud-sun"></i></span>
+                    <span class="dock-weather-text" id="dockWeatherText">Loading...</span>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme">
+                    <i class="fas fa-sun" id="themeIcon"></i>
+                    <span id="themeLabel">Light Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Hero Title -->
+        <div class="hero" id="hero">
+            <h1>Productivity Hub</h1>
+            <p>Your all-in-one productivity launcher</p>
+        </div>
+
+        <!-- Right Side Launcher Cards -->
+        <nav class="launcher" id="launcher">
+            <div class="feature-list" id="featureList">
+
+                <div class="feature-card" data-feature="todo">
+                    <div class="card-bg todo-bg"></div>
+                    <video muted loop preload="none">
+                        <source src="https://cdn.pixabay.com/video/2021/02/02/63840-508272975_large.mp4" type="video/mp4">
+                    </video>
+                    <div class="card-content">
+                        <i class="fas fa-check-double card-icon"></i>
+                        <h3>Todo</h3>
+                        <p>Manage daily tasks</p>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-feature="planner">
+                    <div class="card-bg planner-bg"></div>
+                    <video muted loop preload="none">
+                        <source src="https://cdn.pixabay.com/video/2016/05/12/3161-166338902_large.mp4" type="video/mp4">
+                    </video>
+                    <div class="card-content">
+                        <i class="fas fa-calendar-days card-icon"></i>
+                        <h3>Daily Planner</h3>
+                        <p>Schedule your day</p>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-feature="goals">
+                    <div class="card-bg goals-bg"></div>
+                    <video muted loop preload="none">
+                        <source src="https://cdn.pixabay.com/video/2017/05/10/9085-217588573_large.mp4" type="video/mp4">
+                    </video>
+                    <div class="card-content">
+                        <i class="fas fa-bullseye card-icon"></i>
+                        <h3>Daily Goals</h3>
+                        <p>Track achievements</p>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-feature="pomodoro">
+                    <div class="card-bg pomodoro-bg"></div>
+                    <video muted loop preload="none">
+                        <source src="https://cdn.pixabay.com/video/2024/01/29/198470-907620168_large.mp4" type="video/mp4">
+                    </video>
+                    <div class="card-content">
+                        <i class="fas fa-clock card-icon"></i>
+                        <h3>Pomodoro</h3>
+                        <p>Stay focused</p>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-feature="quotes">
+                    <div class="card-bg quotes-bg"></div>
+                    <video muted loop preload="none">
+                        <source src="https://cdn.pixabay.com/video/2015/10/16/1046-142621379_large.mp4" type="video/mp4">
+                    </video>
+                    <div class="card-content">
+                        <i class="fas fa-quote-left card-icon"></i>
+                        <h3>Motivation</h3>
+                        <p>Inspire yourself</p>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-feature="weather">
+                    <div class="card-bg weather-bg"></div>
+                    <video muted loop preload="none">
+                        <source src="https://cdn.pixabay.com/video/2020/04/07/35263-407130686_large.mp4" type="video/mp4">
+                    </video>
+                    <div class="card-content">
+                        <i class="fas fa-cloud-sun-rain card-icon"></i>
+                        <h3>Weather</h3>
+                        <p>Live forecast</p>
+                    </div>
+                </div>
+
+            </div>
+        </nav>
+
+    </div>
+
+    <!-- Feature Screen Overlay (shown when a card is clicked) -->
+    <section id="featureScreen" class="feature-screen">
+
+        <button id="backButton" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            <span>Back</span>
+        </button>
+
+        <div id="featureContent" class="feature-content">
+            <!-- All 6 feature pages, hidden initially. JS shows the active one. -->
+
+            <!-- TODO PAGE -->
+            <section id="todo" class="page" data-page="todo">
+                <div class="page-header">
+                    <h1><i class="fas fa-check-double"></i> Todo List</h1>
+                    <p class="page-subtitle">Organize your tasks efficiently</p>
+                </div>
+                <div class="todo-input-group">
+                    <input type="text" id="todoInput" placeholder="What needs to be done?" class="premium-input">
+                    <button id="todoAddBtn" class="btn-primary"><i class="fas fa-plus"></i> Add</button>
+                </div>
+                <div class="todo-filters" id="todoFilters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Done</button>
+                    <button class="filter-btn" data-filter="important">Important</button>
+                </div>
+                <ul id="todoList" class="task-list"></ul>
+                <div class="todo-stats" id="todoStats"></div>
+            </section>
+
+            <!-- PLANNER PAGE -->
+            <section id="planner" class="page" data-page="planner">
+                <div class="page-header">
+                    <h1><i class="fas fa-calendar-days"></i> Daily Planner</h1>
+                    <p class="page-subtitle">Plan every hour of your day</p>
+                </div>
+                <div id="plannerContainer" class="planner-grid"></div>
+            </section>
+
+            <!-- GOALS PAGE -->
+            <section id="goals" class="page" data-page="goals">
+                <div class="page-header">
+                    <h1><i class="fas fa-bullseye"></i> Daily Goals</h1>
+                    <p class="page-subtitle">Set targets, track progress</p>
+                </div>
+                <div class="goals-progress-bar" id="goalsProgressBar">
+                    <div class="goals-progress-fill" id="goalsProgressFill"></div>
+                    <span class="goals-progress-text" id="goalsProgressText">0 / 0 Completed</span>
+                </div>
+                <div class="goals-input-group">
+                    <input type="text" id="goalInput" placeholder="Set a new goal..." class="premium-input">
+                    <button id="goalAddBtn" class="btn-primary"><i class="fas fa-plus"></i> Add</button>
+                </div>
+                <ul id="goalList" class="task-list"></ul>
+            </section>
+
+            <!-- POMODORO PAGE -->
+            <section id="pomodoro" class="page" data-page="pomodoro">
+                <div class="page-header">
+                    <h1><i class="fas fa-clock"></i> Pomodoro Timer</h1>
+                    <p class="page-subtitle">Focus deeply, rest fully</p>
+                </div>
+                <div class="pomodoro-container">
+                    <div class="pomodoro-ring" id="pomodoroRing">
+                        <div class="pomodoro-timer" id="pomodoroTimer">25:00</div>
+                        <div class="pomodoro-label" id="pomodoroLabel">Ready to focus</div>
+                    </div>
+                    <div class="pomodoro-controls">
+                        <button id="pomodoroStart" class="pomodoro-btn btn-primary"><i class="fas fa-play"></i> Start</button>
+                        <button id="pomodoroPause" class="pomodoro-btn btn-secondary" disabled><i class="fas fa-pause"></i> Pause</button>
+                        <button id="pomodoroReset" class="pomodoro-btn btn-secondary"><i class="fas fa-redo"></i> Reset</button>
+                    </div>
+                    <div class="pomodoro-sessions" id="pomodoroSessions">
+                        <p>Sessions completed: <span id="pomodoroSessionCount">0</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- QUOTES PAGE -->
+            <section id="quotes" class="page" data-page="quotes">
+                <div class="page-header">
+                    <h1><i class="fas fa-quote-left"></i> Motivation</h1>
+                    <p class="page-subtitle">Daily inspiration to fuel your drive</p>
+                </div>
+                <div class="quotes-container">
+                    <blockquote id="quoteText" class="quote-text">Click the button to get inspired.</blockquote>
+                    <p class="quote-author" id="quoteAuthor"></p>
+                    <button id="quoteBtn" class="btn-primary quote-btn"><i class="fas fa-sync-alt"></i> New Quote</button>
+                </div>
+            </section>
+
+            <!-- WEATHER PAGE -->
+            <section id="weather" class="page" data-page="weather">
+                <div class="page-header">
+                    <h1><i class="fas fa-cloud-sun-rain"></i> Weather</h1>
+                    <p class="page-subtitle">Real-time weather at your location</p>
+                </div>
+                <div class="weather-container" id="weatherContainer">
+                    <div class="weather-loading" id="weatherLoading">
+                        <i class="fas fa-spinner fa-spin"></i> Fetching weather data...
+                    </div>
+                    <div class="weather-main" id="weatherMain" style="display:none;">
+                        <div class="weather-city" id="weatherCity"></div>
+                        <div class="weather-temp" id="weatherTemp"></div>
+                        <div class="weather-condition" id="weatherCondition"></div>
+                        <div class="weather-details">
+                            <div class="weather-detail-card">
+                                <i class="fas fa-droplet"></i>
+                                <span id="weatherHumidity">--</span>
+                                <small>Humidity</small>
+                            </div>
+                            <div class="weather-detail-card">
+                                <i class="fas fa-wind"></i>
+                                <span id="weatherWind">--</span>
+                                <small>Wind</small>
+                            </div>
+                            <div class="weather-detail-card">
+                                <i class="fas fa-temperature-half"></i>
+                                <span id="weatherFeelsLike">--</span>
+                                <small>Feels Like</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="weather-error" id="weatherError" style="display:none;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p id="weatherErrorMsg">Unable to fetch weather data.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+    </section>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
